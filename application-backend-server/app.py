@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, request
-import time, requests, os
+import time, requests, os, json 
 from jose import jwt
 ISSUER = os.getenv("OIDC_ISSUER", "http://authentication-identity-server:8080/realms/master")
 AUDIENCE = os.getenv("OIDC_AUDIENCE", "myapp")
@@ -27,5 +27,18 @@ def secure():
                        preferred_username=payload.get("preferred_username"))
     except Exception as e:
         return jsonify(error=str(e)), 401
+    
+# --- BẮT ĐẦU PHẦN MỞ RỘNG ---
+@app.get("/student")
+def student():
+    try:
+        # Đọc file students.json
+        with open("students.json", "r", encoding='utf-8') as f:
+            data = json.load(f)
+        return jsonify(data)
+    except Exception as e:
+        return jsonify(error=str(e)), 500
+# --- KẾT THÚC PHẦN MỞ RỘNG ---
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8081)
