@@ -9,6 +9,13 @@ services:
       - "8080:80"
     restart: unless-stopped
 
+  # Phần mở rộng
+  web-frontend-server-2:
+    build: ./web-frontend-server
+    image: GianAnDung/web:dev
+    container_name: web-frontend-server-2
+    networks: [cloud-net]
+    restart: unless-stopped
 
   application-backend-server:
     build: ./application-backend-server
@@ -17,8 +24,8 @@ services:
     networks: [cloud-net]
     ports: ["8085:8081"]
     environment:
-      OIDC_ISSUER: "http://authentication-identity-server:8080/realms/master"
-      OIDC_AUDIENCE: "myapp"
+      OIDC_ISSUER: "http://authentication-identity-server:8080/realms/realm_sv189"
+      OIDC_AUDIENCE: "account"
 
   relational-database-server:
     image: mariadb:11
